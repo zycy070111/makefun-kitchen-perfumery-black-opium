@@ -1,32 +1,34 @@
-"""Kitchen Perfumery: An Inspired-By Black Opium Recipe.
+#!/usr/bin/env python3
+"""Print an original, sub-1000-character DIY perfume recipe.
 
-Writes the beginner DIY perfume recipe (at most 1000 characters) to
-entry.txt in the output directory.
+Inspired by Black Opium: coffee and vanilla over white flowers.
 """
 
-import os
+RECIPE = """Midnight Coffee Vanilla, inspired by Black Opium (30 g)
 
-# Built only on the publicly known Black Opium notes: black coffee and
-# vanilla as the warm gourmand heart, jasmine and orange blossom as the
-# white-flower layer, pear and pink pepper for the bright opening, and
-# patchouli with cedar as the woody base. Amounts total 25.00 g, about
-# 30 ml of eau de parfum at roughly 15% fragrance concentrate.
-TEXT = """Inspired-by Black Opium, ~30 ml eau de parfum (25.00 g total)
-Use perfume-grade oils/absolutes; check each supplier's IFRA skin limit, diluting any material above it. Weigh on a 0.01 g scale into a clean glass bottle:
-Perfumer's alcohol (190-proof): 21.15 g; black coffee absolute: 0.75 g; vanilla absolute: 1.00 g; jasmine absolute: 0.50 g; orange blossom absolute: 0.42 g; pear fragrance oil: 0.38 g; pink pepper oil: 0.12 g; patchouli oil: 0.38 g; cedarwood oil: 0.30 g.
-Mixing: add patchouli, cedar, vanilla, coffee, then jasmine, orange blossom, pear and pink pepper. Add alcohol, cap, shake 1 minute. Macerate dark and cool 3-4 weeks, shaking briefly daily in week 1 as the coffee-vanilla warmth rounds out. If cloudy, rest 2 days, then decant or coffee-filter into a spray bottle and label the date.
-Safety: patch-test a drop on the inner elbow, wait 24 hours before wearing; stop if red or itchy. Keep off broken skin, away from eyes and flames (alcohol is flammable)."""
+Tools: 0.01 g scale, beaker, stirrer, dark spray bottle.
+Cosmetic-grade fragrance oils; EO = essential oil.
 
-assert 1 <= len(TEXT) <= 1000 and TEXT.strip(), "recipe must be 1-1000 chars"
+Formula:
+Perfumer's alcohol (190-proof): 25.20 g
+Vanilla bean oil: 1.50 g | Coffee oil: 1.20 g
+Jasmine oil: 0.60 g | Orange blossom oil: 0.45 g
+Pear oil: 0.30 g | Patchouli EO: 0.30 g
+Cedarwood EO: 0.30 g | Pink pepper EO: 0.15 g
 
+Mix: Weigh alcohol first. Stir in patchouli, cedar,
+vanilla and coffee 1 minute. Add jasmine, orange
+blossom, then pear and pink pepper. Stir until clear,
+bottle, and label with date and ingredients.
 
-def main() -> None:
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(TEXT + "\n")
+Cure: Rest 14 days cool and dark. Shake daily week
+one, then leave alone; sniff a paper strip on days
+7 and 14 as coffee softens into vanilla.
 
+Safety: Patch test one spray inside the elbow for
+24-48 hours; stop if red or itchy. Never exceed a
+supplier's IFRA skin limit. Keep from eyes, flames,
+children and pets; never ingest or use on broken skin."""
 
 if __name__ == "__main__":
-    main()
+    print(RECIPE)
